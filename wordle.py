@@ -18,7 +18,7 @@ solve - solve the wordle
 def stringifyList(list): # Return all items in supplied list in a comma separated string
     string = ""
     for item in list:
-        string += f"{item}, "
+        string = f"{string}{item}, "
     return string[:-2]
 
 def enterLetters(message, list): # Prompt user with supplied message and add all unique letters to supplied list in lower case
