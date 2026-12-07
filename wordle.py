@@ -1,10 +1,6 @@
 
 # Init Variables
-first_slot_letters = []
-second_slot_letters = []
-third_slot_letters = []
-fourth_slot_letters = []
-fifth_slot_letters = []
+letters = [[], [], [], [], []]
 required = []
 letter_message = "Enter any possible letters for the %s slot: "
 
@@ -25,16 +21,12 @@ def stringifyList(list):
 
 def enterLetters(message, list, ignore_empty=False):
     list.clear()
-    while True:
-                letter = input(message)
-                if letter.lower () == "done" and (len(list) > 0 or ignore_empty):
-                    break
-                elif len(letter) == 1 and letter.isalpha() and letter not in list:
-                    list.append(letter.lower())
-                    print(stringifyList(list))
-                else:
-                    print("That is not a valid letter or it is already in the list!")
-    return list
+    list.extend(
+        letter.lower()
+        for letter in input(message)
+        if letter.isalpha() and letter.lower() not in list
+    )
+    return stringifyList(list)
 
 try:
   while True:
@@ -43,22 +35,22 @@ try:
         case "help":
             print(cmds)
         case "letters":
-            enterLetters(letter_message % "first", first_slot_letters)
-            enterLetters(letter_message % "second", second_slot_letters)
-            enterLetters(letter_message % "third", third_slot_letters)
-            enterLetters(letter_message % "fourth", fourth_slot_letters)
-            enterLetters(letter_message % "fifth", fifth_slot_letters)
+            print(enterLetters(letter_message % "first",  letters[0]))
+            print(enterLetters(letter_message % "second",  letters[1]))
+            print(enterLetters(letter_message % "third",  letters[2]))
+            print(enterLetters(letter_message % "fourth",  letters[3]))
+            print(enterLetters(letter_message % "fifth",  letters[4]))
         case "required":
             required = []
             enterLetters("Enter any required letters (Green or Amber): ", required, True)
         case "solve":
             generated_words = []
-            if len(first_slot_letters) > 0 and len(second_slot_letters) > 0 and len(third_slot_letters) > 0 and len(fourth_slot_letters) > 0 and len(fifth_slot_letters) > 0:
-                for l1 in first_slot_letters:
-                    for l2 in second_slot_letters:
-                        for l3 in third_slot_letters:
-                            for l4 in fourth_slot_letters:
-                                for l5 in fifth_slot_letters:
+            if all(letters):
+                for l1 in letters[0]:
+                    for l2 in letters[1]:
+                        for l3 in letters[2]:
+                            for l4 in letters[3]:
+                                for l5 in letters[4]:
                                     word = f"{l1}{l2}{l3}{l4}{l5}"
                                     print(word.lower())
                                     generated_words.append(word)
